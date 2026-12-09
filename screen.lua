@@ -323,6 +323,14 @@ function TatamiScreen:getDiffButtonText()
     return T(_("Difficulty: %1"), label)
 end
 
+-- Records (game-common's puzzle_stats.lua): nil until the player solves the
+-- puzzle; Reveal fills the grid and marks it won, so a
+-- revealed board (saved with it) or a hint keeps it out of the records.
+function TatamiScreen:solveRecord()
+    if not self.board.won then return nil end
+    return { size = T("%1×%1", self.board.n), level = self.board.difficulty, assisted = self.board.revealed or nil }
+end
+
 function TatamiScreen:isRoundOver()
     return self.board.won
 end
